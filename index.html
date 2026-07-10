@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f0ede8;
+            font-family: Georgia, serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 60px;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: #888;
+        }
+        #hero {
+            text-align: center;
+            padding: 150px 20px;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            background-color: #0a0a0a;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #888;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #f0ede8;
+        }
+
+        h2 {
+            font-size: 28px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: #f0ede8;
+        }
+        .exposicion-destacada {
+            border: 1px solid #f0ede8;
+            padding: 40px;
+            max-width: 600px;
+        }
+
+        .exposicion-destacada h3 {
+            font-size: 36px;
+            letter-spacing: 3px;
+            color: #f0ede8;
+            margin: 10px 0;
+        }
+
+        .expo-fecha {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #f0ede8;
+        }
+
+        .expo-lugar {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        .expo-descripcion {
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .expo-etiqueta {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 6px 16px;
+            border: 1px solid #f0ede8;
+            color: #f0ede8;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .contacto-datos p {
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+
+        .contacto-datos a {
+            color: #f0ede8;
+            text-decoration: none;
+            border-bottom: 1px solid #c4374a;
+        }
+
+        .contacto-datos a:hover {
+            color: #c4374a;
+        }
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .galeria img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .galeria img:hover {
+            opacity: 0.7;
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #222;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #444;
+        }
+        section {
+            padding: 80px 15%;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 1000;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .sobre-mi-contenido img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        p {
+            font-size: 18px;
+            letter-spacing: 1px;
+            color: #888;
+            line-height: 1.9;
+        }
+        .sobre-mi-contenido {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            min-height: 400px;
+        }
+        .sobre-mi-contenido p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            nav {
+                gap: 15px;
+                padding: 15px 10px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            #hero {
+                padding: 120px 20px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .sobre-mi-contenido {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .sobre-mi-contenido img {
+                width: 100%;
+                height: 300px;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .carrusel {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .carrusel-pista {
+            display: flex;
+            gap: 10px;
+            overflow: hidden;
+            width: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .carrusel-pista .foto-wrapper {
+            min-width: calc(33.33% - 7px);
+            max-width: calc(33.33% - 7px);
+        }
+
+        .carrusel-pista img {
+            min-width: calc(33.33% - 7px);
+            aspect-ratio: 1;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .carrusel-pista img:hover {
+            opacity: 0.7;
+        }
+
+        .carrusel-btn {
+            background: none;
+            border: 1px solid #888;
+            color: #888;
+            font-size: 20px;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .carrusel-btn:hover {
+            color: #f0ede8;
+            border-color: #f0ede8;
+        }
+        .sobre-mi-contenido img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            flex-shrink: 0;
+
+        }
+        .foto-wrapper {
+            position: relative;
+            min-width: calc(33.33% - 7px);
+            flex-shrink: 0;
+        }
+
+        .foto-wrapper img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            cursor: pointer;
+            min-width: unset;
+        }
+
+
+    </style>
+
+    <title>clavdio salvador fra</title>
+</head>
+
+
+<body>
+<nav>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#escultura">Escultura</a>
+    <a href="#fotografia">Fotografía</a>
+    <a href="#escritura">Escritura</a>
+    <a href="#obragrafica">Obra Gráfica</a>
+    <a href="#exposiciones">Exposiciones</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+<section id = "hero">
+<h1>clavdio salvador fra</h1>
+<p>Escultor · Fotógrafo · Escritor</p>
+</section>
+<section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div class="sobre-mi-contenido">
+        <img src="fotos/claudio.jpg" alt="Claudio Fra">
+        <p>pese a mi vocación como viajero del tiempo, podemos establecer como lugar
+            y fecha de mi nacimiento, las palmas de gran canaria en la década de los 70 del siglo 20.
+            todos los niños nacen artistas, pero algo hizo que perseverase a lo largo de estos años
+            dibujando, pintando, esculpiendo, escribiendo y haciendo fotos. y aquí sigo. bienvenides.</p>
+    </div>
+</section>
+<section id = "escultura">
+    <h2>Escultura</h2>
+    <p>la escultura es a la pintura lo que la danza a la fotografía. una deconstrucción de la antigüedad clásica remodelada en arcilla blanca. hacia cero.</p>
+    <div class="carrusel">
+        <button class="carrusel-btn izquierda" onclick="mover(this, -1)">&#10094;</button>
+        <div class="carrusel-pista">
+            <img src="fotos/escultura/escultura1.jpg" alt="Escultura 1" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura2.jpg" alt="Escultura 2" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura3.jpg" alt="Escultura 3" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura4.jpg" alt="Escultura 4" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura5.jpg" alt="Escultura 5" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura6.jpg" alt="Escultura 6" onclick="abrirLightbox(this)">
+            <img src="fotos/escultura/escultura7.jpg" alt="Escultura 7" onclick="abrirLightbox(this)">
+        </div>
+        <button class="carrusel-btn derecha" onclick="mover(this, 1)">&#10095;</button>
+    </div>
+</section>
+<section id = "fotografia">
+    <h2>Fotografía</h2>
+    <p>dibujar con luz. modelar silencios. atrapar con mi iphone la belleza infinita de las cosas,  personas y futuros recuerdos.</p>
+    <div class="carrusel">
+        <button class="carrusel-btn izquierda" onclick="mover(this, -1)">&#10094;</button>
+        <div class="carrusel-pista">
+
+            <img src="fotos/fotografia/foto1.jpg" alt="fotografia 1" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto2.jpg" alt="fotografia 2" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto3.jpg" alt="fotografia 3" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto4.jpg" alt="fotografia 4" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto5.jpg" alt="fotografia 5" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto6.jpg" alt="fotografia 6" onclick="abrirLightbox(this)">
+            <img src="fotos/fotografia/foto7.jpg" alt="fotografia 7" onclick="abrirLightbox(this)">
+
+        </div>
+        <button class="carrusel-btn derecha" onclick="mover(this, 1)">&#10095;</button>
+    </div>
+</section>
+<section id = "escritura">
+    <h2>Escritura</h2>
+    <p>haikus despeluchados. una mente creativa y un lápiz o un teclado fijando ideas estratotesféricas con alma de peluche.</p>
+    <div class="carrusel">
+        <button class="carrusel-btn izquierda" onclick="mover(this, -1)">&#10094;</button>
+        <div class="carrusel-pista">
+
+            <img src="fotos/escritura/escritura1.jpg" alt="escritura 1" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura2.jpg" alt="escritura 2" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura3.jpg" style="object-position: bottom;" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura4.jpg" style="object-position: bottom;" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura5.jpg" style="object-position: bottom;" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura6.jpg" alt="escritura 6" onclick="abrirLightbox(this)">
+            <img src="fotos/escritura/escritura7.jpg" alt="escritura 7" onclick="abrirLightbox(this)">
+
+        </div>
+        <button class="carrusel-btn derecha" onclick="mover(this, 1)">&#10095;</button>
+    </div>
+</section>
+<section id = "obragrafica">
+    <h2>Obra Gráfica</h2>
+    <p>empecé dibujando y acabaré dibujando. mapas de mi mundo, oleaje matérico, lo que sea.</p>
+    <div class="carrusel">
+        <button class="carrusel-btn izquierda" onclick="mover(this, -1)">&#10094;</button>
+        <div class="carrusel-pista">
+
+            <img src="fotos/dibujos/dibujo1.jpg" alt="dibujos 1" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo2.jpg" alt="dibujos 2" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo3.jpg" alt="dibujos 3" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo4.jpg" alt="dibujos 4" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo5.jpg" alt="dibujos 5" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo6.jpg" alt="dibujos 6" onclick="abrirLightbox(this)">
+            <img src="fotos/dibujos/dibujo7.jpg" alt="dibujos 7" onclick="abrirLightbox(this)">
+
+        </div>
+        <button class="carrusel-btn derecha" onclick="mover(this, 1)">&#10095;</button>
+    </div>
+</section>
+<section id="exposiciones">
+    <h2>Exposiciones</h2>
+    <img src="fotos/exposicion/expo1.jpg"
+         onclick="abrirLightbox(this)"
+         style="width: calc(33.33% - 7px); object-fit: contain; cursor: pointer;">
+</section>
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p>Para consultas sobre obra, exposiciones o colaboraciones:</p>
+    <div class="contacto-datos">
+        <p>📱 +34 648 948 916</p>
+        <p>✉️ salvadorfra@gmail.com</p>
+        <p><a href="https://www.instagram.com/holapandix/" target="_blank">@holapandix</a></p>
+    </div>
+</section>
+<footer>
+    <p>© 2026 clavdio salvador fra — Todos los derechos reservados</p>
+</footer>
+<div id="lightbox" onclick="cerrarLightbox()">
+    <img id="lightbox-img" src="">
+</div>
+<script>
+    function mover(btn, direccion) {
+        const pista = btn.parentElement.querySelector('.carrusel-pista');
+        const ancho = pista.querySelector('img').offsetWidth + 10;
+        pista.scrollLeft += direccion * ancho;
+    }
+
+    function abrirLightbox(img) {
+        document.getElementById("lightbox-img").src = img.src;
+        document.getElementById("lightbox").style.display = "flex";
+    }
+    function cerrarLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+    document.querySelectorAll('.carrusel-pista').forEach(pista => {
+        let inicio = 0;
+
+        pista.addEventListener('touchstart', e => {
+            inicio = e.touches[0].clientX;
+        });
+
+        pista.addEventListener('touchend', e => {
+            const fin = e.changedTouches[0].clientX;
+            const diff = inicio - fin;
+            if (Math.abs(diff) > 50) {
+                const ancho = pista.querySelector('img').offsetWidth + 10;
+                pista.scrollLeft += diff > 0 ? ancho : -ancho;
+            }
+        });
+    });
+</script>
+</body>
+</html>
